@@ -1,61 +1,61 @@
 # Sales Frontend — Angular 18
 
-Frontend Angular para o **Sales API** (.NET 10).
+Angular frontend for the **Sales API** (.NET 10).
 
-## Pré-requisitos
+## Prerequisites
 
 - Node.js 20+
 - Angular CLI 18: `npm install -g @angular/cli`
-- Backend rodando em `https://localhost:7000`
+- Backend running at `https://localhost:7000`
 
-## Instalação
+## Installation
 
 ```bash
 npm install
 ```
 
-## Executar
+## Run
 
 ```bash
 npm start
-# Acesse: http://localhost:4200
+# Open: http://localhost:4200
 ```
 
-O proxy redireciona `/api/*` para `https://localhost:7000` automaticamente.
+The proxy automatically redirects `/api/*` requests to `https://localhost:7000`.
 
-## Login padrão
+## Default Login
 
-| Campo | Valor |
+| Field | Value |
 |-------|-------|
-| E-mail | admin@salesapi.com |
-| Senha | Admin@123 |
+| Email | admin@salesapi.com |
+| Password | Admin@123 |
 
-## Estrutura
+## Project Structure
 
 ```
 src/app/
 ├── core/
-│   ├── models/        # Interfaces TypeScript (espelham DTOs do backend)
+│   ├── models/        # TypeScript interfaces (mirror the backend DTOs)
 │   ├── services/      # AuthService, UserService, ProductService, SaleService, ToastService
-│   └── interceptors/  # jwtInterceptor (injeta Bearer token), authGuard, adminGuard
+│   └── interceptors/  # jwtInterceptor (injects Bearer token), authGuard, adminGuard
 ├── features/
 │   ├── auth/          # Login, Register
-│   ├── dashboard/     # Visão geral com stats e tabelas
-│   ├── products/      # CRUD de produtos com filtros
-│   ├── sales/         # CRUD de vendas com carrinho e status
-│   └── users/         # CRUD de usuários (Admin only)
+│   ├── dashboard/     # Overview with statistics and tables
+│   ├── products/      # Product CRUD with filters
+│   ├── sales/         # Sales CRUD with shopping cart and status management
+│   └── users/         # User CRUD (Admin only)
 └── shared/
     └── components/    # LayoutComponent (sidebar), ToastComponent
 ```
 
-## Funcionalidades
+## Features
 
-- Autenticação JWT com refresh automático via interceptor
-- Controle de acesso por role (Admin/Customer) com guards
-- Sidebar responsiva com indicação de rota ativa
-- Dashboard com métricas, vendas recentes e alertas de estoque baixo
-- CRUD completo de Produtos, Vendas e Usuários com modais
-- Carrinho de compras para criação de vendas
-- Gerenciamento de status de vendas (Pending → Confirmed/Cancelled)
-- Sistema de notificações toast
-- Filtros e busca em tabelas
+- JWT authentication with automatic token handling via interceptor
+- Role-based access control (Admin/Customer) using route guards
+- Responsive sidebar with active route highlighting
+- Dashboard with metrics, recent sales, and low-stock alerts
+- Full CRUD for Products, Sales, and Users using modal dialogs
+- Shopping cart for creating sales
+- Sales status management (Pending → Confirmed/Cancelled)
+- Toast notification system
+- Table filtering and search
